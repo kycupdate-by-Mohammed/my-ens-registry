@@ -85,12 +85,14 @@ export default function HomePage() {
         <strong style={{ fontSize: "20px", color: "#34D399" }}>{PARENT_DOMAIN} Trust Registry</strong>
         <div>
           <button
+            type="button"
             onClick={() => setNetwork("sepolia")}
             style={{ padding: "8px 14px", marginRight: "8px", borderRadius: "8px", border: "none", cursor: "pointer", backgroundColor: network === "sepolia" ? "#10B981" : "#1E293B", color: "#fff" }}
           >
             Sepolia Testnet
           </button>
           <button
+            type="button"
             onClick={() => setNetwork("mainnet")}
             style={{ padding: "8px 14px", borderRadius: "8px", border: "none", cursor: "pointer", backgroundColor: network === "mainnet" ? "#10B981" : "#1E293B", color: "#fff" }}
           >
@@ -154,9 +156,9 @@ export default function HomePage() {
           />
           <button
             type="submit"
-            style={{ padding: "12px 20px", borderRadius: "8px", border: "none", backgroundColor: "#3B82F6", color: "#fff", fontWeight: "bold", cursor: "pointer" }}
+            style={{ padding: "12px 20px", borderRadius: "8px", border: "none", backgroundColor: "#3B82F6", color: "#fff", fontWeight: 700, cursor: "pointer" }}
           >
-            {checkingDns ? "Verifying DNSSEC..." : "Verify DNSSEC Record"}
+            {checkingDns ? "Verifying DNSSEC..." : "Verify DNSSEC TXT"}
           </button>
         </form>
         {dnsResult && (
