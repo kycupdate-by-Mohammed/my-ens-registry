@@ -54,10 +54,8 @@ export default function HomePage() {
     setDnsResult(null);
 
     try {
-      const res = await fetch(
-        `https://cloudflare-dns.com{encodeURIComponent(cleanDomain)}&type=TXT`,
-        { headers: { Accept: "application/dns-json" } }
-      );
+      const dnsUrl = "https://cloudflare-dns.com." + encodeURIComponent(cleanDomain) + "&type=TXT";
+      const res = await fetch(dnsUrl, { headers: { Accept: "application/dns-json" } });
       const data = await res.json();
       const records: string[] = (data.Answer || []).map((item: { data?: string }) =>
         String(item.data || "").replace(/"/g, "")
