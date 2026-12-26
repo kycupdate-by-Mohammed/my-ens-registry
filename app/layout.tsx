@@ -10,11 +10,20 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en">
-      <body style={{ margin: 0, backgroundColor: "#0B0F17", color: "#F8FAFC", fontFamily: "system-ui, sans-serif" }}>
-        {children}
-      </body>
-    </html>
+  return React.createElement(
+    "html",
+    { lang: "en" },
+    React.createElement(
+      "body",
+      {
+        style: {
+          margin: 0,
+          backgroundColor: "#0B0F17",
+          color: "#F8FAFC",
+          fontFamily: "system-ui, sans-serif",
+        },
+      },
+      children
+    )
   );
 }
