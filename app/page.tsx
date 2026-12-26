@@ -48,7 +48,11 @@ export default function HomePage() {
 
   const handleCheckDns = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    const cleanDomain = domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    const cleanDomain = domain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/\/.*$/, "");
     if (!cleanDomain || !wallet.trim()) return;
 
     setCheckingDns(true);
@@ -56,20 +60,28 @@ export default function HomePage() {
 
     try {
       const dnsUrl = `https://cloudflare-dns.com{encodeURIComponent(cleanDomain)}&type=TXT`;
-      const res = await fetch(dnsUrl, { headers: { Accept: "application/dns-json" } });
+      const res = await fetch(dnsUrl, {
+        headers: { Accept: "application/dns-json" },
+      });
       const data = await res.json();
-      const records: string[] = (data.Answer || []).map((item: { data?: string }) =>
-        String(item.data || "").replace(/"/g, "")
+      const records: string[] = (data.Answer || []).map(
+        (item: { data?: string }) => String(item.data || "").replace(/"/g, "")
       );
       const expected = `a=${wallet.trim().toLowerCase()}`;
       const found = records.some((r) => r.toLowerCase().includes(expected));
 
       if (found && data.AD) {
-        setDnsResult(`VERIFIED (DNSSEC Signed): _ens.${cleanDomain} matches ${wallet}`);
+        setDnsResult(
+          `VERIFIED (DNSSEC Signed): _ens.${cleanDomain} matches ${wallet}`
+        );
       } else if (found) {
-        setDnsResult(`TXT Found, but DNSSEC is not enabled yet on ${cleanDomain}.`);
+        setDnsResult(
+          `TXT Found, but DNSSEC is not enabled yet on ${cleanDomain}.`
+        );
       } else {
-        setDnsResult(`Not found yet. Add TXT record _ens.${cleanDomain} with value: a=${wallet}`);
+        setDnsResult(
+          `Not found yet. Add TXT record _ens.${cleanDomain} with value: a=${wallet}`
+        );
       }
     } catch {
       setDnsResult("Could not check domain right now. Please check spelling.");
@@ -93,7 +105,11 @@ export default function HomePage() {
           paddingBottom: "20px",
         },
       },
-      e("strong", { style: { fontSize: "20px", color: "#34D399" } }, `${PARENT_DOMAIN} Trust Registry`),
+      e(
+        "strong",
+        { style: { fontSize: "20px", color: "#34D399" } },
+        `${PARENT_DOMAIN} Trust Registry`
+      ),
       e(
         "div",
         null,
@@ -137,7 +153,11 @@ export default function HomePage() {
     e(
       "section",
       { style: { marginBottom: "36px" } },
-      e("h1", { style: { fontSize: "30px", marginBottom: "10px" } }, "Verified Identity, Proof of Control & Know Your Agent (KYA)"),
+      e(
+        "h1",
+        { style: { fontSize: "30px", marginBottom: "10px" } },
+        "Verified Identity, Proof of Control & Know Your Agent (KYA)"
+      ),
       e(
         "p",
         { style: { color: "#94A3B8", fontSize: "16px", lineHeight: "1.6" } },
@@ -155,15 +175,23 @@ export default function HomePage() {
           marginBottom: "28px",
         },
       },
-      e("h2", { style: { fontSize: "20px", marginTop: 0 } }, "1. Check Subname Availability"),
+      e(
+        "h2",
+        { style: { fontSize: "20px", marginTop: 0 } },
+        "1. Check Subname Availability"
+      ),
       e(
         "form",
-        { onSubmit: handleCheckName, style: { display: "flex", gap: "10px", flexWrap: "wrap" } },
+        {
+          onSubmit: handleCheckName,
+          style: { display: "flex", gap: "10px", flexWrap: "wrap" },
+        },
         e("input", {
           type: "text",
           placeholder: "Enter company or agent name (e.g. acme)",
           value: subname,
-          onChange: (ev: React.ChangeEvent<HTMLInputElement>) => setSubname(ev.target.value),
+          onChange: (ev: React.ChangeEvent<HTMLInputElement>) =>
+            setSubname(ev.target.value),
           style: {
             flex: 1,
             minWidth: "220px",
@@ -218,7 +246,11 @@ export default function HomePage() {
           border: "1px solid #1E293B",
         },
       },
-      e("h2", { style: { fontSize: "20px", marginTop: 0 } }, "2. Instant DNSSEC Business Verification"),
+      e(
+        "h2",
+        { style: { fontSize: "20px", marginTop: 0 } },
+        "2. Instant DNSSEC Business Verification"
+      ),
       e(
         "p",
         { style: { color: "#94A3B8", fontSize: "14px" } },
@@ -226,12 +258,16 @@ export default function HomePage() {
       ),
       e(
         "form",
-        { onSubmit: handleCheckDns, style: { display: "flex", flexDirection: "column", gap: "12px" } },
+        {
+          onSubmit: handleCheckDns,
+          style: { display: "flex", flexDirection: "column", gap: "12px" },
+        },
         e("input", {
           type: "text",
           placeholder: "Official domain (e.g. acme.com)",
           value: domain,
-          onChange: (ev: React.ChangeEvent<HTMLInputElement>) => setDomain(ev.target.value),
+          onChange: (ev: React.ChangeEvent<HTMLInputElement>) =>
+            setDomain(ev.target.value),
           style: {
             padding: "12px",
             borderRadius: "8px",
@@ -244,7 +280,8 @@ export default function HomePage() {
           type: "text",
           placeholder: "Public wallet address (0x...)",
           value: wallet,
-          onChange: (ev: React.ChangeEvent<HTMLInputElement>) => setWallet(ev.target.value),
+          onChange: (ev: React.ChangeEvent<HTMLInputElement>) =>
+            setWallet(ev.target.value),
           style: {
             padding: "12px",
             borderRadius: "8px",
